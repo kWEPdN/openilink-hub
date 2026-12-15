@@ -21,8 +21,6 @@ jobs:
       - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6
         with:
           node-version: 22
-          
-          
       - run: cd web && pnpm install --frozen-lockfile && pnpm run build
       - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7
         with:
@@ -30,7 +28,7 @@ jobs:
           path: internal/web/dist/
 
   # --- 2. Build Linux arm64 static binary only ---
-    build-arm64-musl:
+  build-arm64-musl:
     needs: frontend
     runs-on: ubuntu-latest
     steps:
@@ -78,4 +76,3 @@ jobs:
         with:
           name: linux-arm64-musl-static
           path: "*.tar.gz"
-
